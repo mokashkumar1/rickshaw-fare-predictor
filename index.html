@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rickshaw Fare Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 48px 40px;
+            max-width: 480px;
+            width: 100%;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .icon {
+            width: 64px;
+            height: 64px;
+            background: white;       /* FIXED */
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .header h1 {
+            color: #1a1a1a;
+            font-size: 1.75em;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            color: #6b7280;
+            font-size: 0.95em;
+            font-weight: 400;
+        }
+
+        label {
+            display: block;
+            color: #374151;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 16px 20px;
+            padding-right: 50px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1.1em;
+            transition: all 0.2s ease;
+            outline: none;
+            font-weight: 500;
+        }
+
+        input[type="number"]:focus {
+            border-color: #2a5298;
+            box-shadow: 0 0 0 4px rgba(42, 82, 152, 0.1);
+        }
+
+        .unit {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.05em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.3px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(30, 60, 114, 0.3);
+        }
+
+        .result {
+            margin-top: 32px;
+            padding: 28px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 12px;
+            text-align: center;
+            display: none;
+            border: 1px solid #bae6fd;
+        }
+
+        .result.show { display: block; }
+
+        .result-label {
+            color: #0369a1;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .result-value {
+            color: #1e3c72;
+            font-size: 3em;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .examples {
+            margin-top: 28px;
+        }
+
+        .examples-label {
+            color: #6b7280;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .example-btn {
+            padding: 12px 8px;
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .footer {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.8em;
+        }
+
+        .footer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: #f3f4f6;
+            border-radius: 20px;
+            font-weight: 600;
+            color: #6b7280;
+            font-size: 0.85em;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="icon">
+                <!-- ONLY ONE WORKING LOGO (FIXED) -->
+                <img src="https://drive.google.com/thumbnail?id=1dGXcYS7c1g8zNThYsEJy3moTcZBfrVLb&sz=w200"
+                     alt="Logo"
+                     style="width: 150px; height: 150px; object-fit: contain;">
+            </div>
+
+            <h1>Rickshaw Fare Calculator</h1>
+            <p>AI-powered distance-based fare estimation</p>
+        </div>
+
+        <label for="distance">Distance</label>
+        <div class="input-wrapper">
+            <input type="number" id="distance" placeholder="Enter distance" step="0.1" min="0" autocomplete="off">
+            <span class="unit">km</span>
+        </div>
+
+        <button onclick="calculateFare()">Calculate Fare</button>
+
+        <div class="result" id="result">
+            <div class="result-label">Estimated Fare</div>
+            <div class="result-value" id="fareValue">₨ 0.00</div>
+        </div>
+
+        <div class="examples">
+            <div class="examples-label">Quick Calculate</div>
+            <div class="example-grid">
+                <div class="example-btn" onclick="setDistance(1)"><div class="example-distance">1 km</div><div id="ex1">₨ ?</div></div>
+                <div class="example-btn" onclick="setDistance(3)"><div class="example-distance">3 km</div><div id="ex3">₨ ?</div></div>
+                <div class="example-btn" onclick="setDistance(5)"><div class="example-distance">5 km</div><div id="ex5">₨ ?</div></div>
+                <div class="example-btn" onclick="setDistance(8)"><div class="example-distance">8 km</div><div id="ex8">₨ ?</div></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-badge">
+                🤖 Powered by Mokash Kumar
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const theta0 = 60.00;
+        const theta1 = 50.00;
+
+        function updateExamples() {
+            document.getElementById('ex1').textContent = `₨ ${(theta0 + theta1 * 1).toFixed(0)}`;
+            document.getElementById('ex3').textContent = `₨ ${(theta0 + theta1 * 3).toFixed(0)}`;
+            document.getElementById('ex5').textContent = `₨ ${(theta0 + theta1 * 5).toFixed(0)}`;
+            document.getElementById('ex8').textContent = `₨ ${(theta0 + theta1 * 8).toFixed(0)}`;
+        }
+        updateExamples();
+
+        function calculateFare() {
+            const distance = parseFloat(document.getElementById('distance').value);
+            if (isNaN(distance) || distance < 0) return alert("Enter a valid distance");
+
+            const fare = theta0 + theta1 * distance;
+            document.getElementById('fareValue').textContent = `₨ ${fare.toFixed(2)}`;
+            document.getElementById('result').classList.add('show');
+        }
+
+        function setDistance(v) {
+            document.getElementById('distance').value = v;
+            calculateFare();
+        }
+    </script>
+</body>
+</html>
